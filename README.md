@@ -16,7 +16,7 @@ Planea is a web application developed as the final project (TFG) for the Higher 
 ## Developers
 
 <p align="center">
-  <a href="https://github.com/2997193"><img src="https://wsrv.nl/?url=github.com/2997193.png&w=120&h=120&fit=cover&mask=circle" width="120" alt="USUARIO1"></a>
+  <a href="https://github.com/2997193"><img src="https://wsrv.nl/?url=github.com/ysflamine.png&w=120&h=120&fit=cover&mask=circle" width="120" alt="USUARIO1"></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/DirarDAW"><img src="https://wsrv.nl/?url=github.com/DirarDAW.png&w=120&h=120&fit=cover&mask=circle" width="120" alt="USUARIO2"></a>
   &nbsp;&nbsp;&nbsp;&nbsp;
