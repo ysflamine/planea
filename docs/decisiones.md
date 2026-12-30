@@ -5,10 +5,48 @@ Lo nuevo, arriba. La plantilla vacía está en `plantilla-decision.md`.
 ## Índice
 | Nº | Fecha | Decisión | PR o commit |
 |---|---|---|---|
+| D-006 | 2026-12-30 | Crear un layout básico antes de los wireframes | #9 |
+| D-005 | 2026-12-30 | Usar el kit Planea UI como base visual | #8 |
 | D-004 | 2026-12-30 | Documentar los pull requests y las decisiones | 2c24a6b, 0d8d242 |
 | D-003 | 2026-12-21 | Usar Bootstrap con Vite y tema propio | #6 |
 | D-002 | 2026-12-19 | Dejar el proyecto Laravel en la raíz del repo | #5 |
 | D-001 | 2026-12-19 | Sacar Laradock del repositorio | #2, #3, #4 |
+
+---
+
+### D-006 · Crear un layout básico antes de los wireframes
+- **Fecha:** 2026-12-30
+- **Estado:** Aceptada
+- **Quién:** ysflamine
+- **PR:** #9
+
+**Qué se hizo**
+Layout `components/layouts/principal`, componentes en `components/planea` y una vista por pantalla en `paginas`. La ruta `/` muestra una página de Inicio de ejemplo.
+
+**Por qué**
+Para tener una estructura común mientras el equipo decide los wireframes.
+
+**Consecuencias**
+- Menú, pie e Inicio son provisionales.
+- Cada pantalla nueva necesita su vista en `paginas` y su ruta.
+
+---
+
+### D-005 · Usar el kit Planea UI como base visual
+- **Fecha:** 2026-12-30
+- **Estado:** Aceptada
+- **Quién:** ysflamine
+- **PR:** #8
+
+**Qué se hizo**
+Se añadieron los estilos y el script del kit, y la dependencia `bootstrap-icons`. Las imágenes del kit no se subieron.
+
+**Por qué**
+Para que todas las pantallas se vean igual sin escribir los estilos desde cero.
+
+**Consecuencias**
+- Después de `git pull` hay que ejecutar `npm install`.
+- Al pegar una pieza, hay que cambiar sus imágenes por las nuestras.
 
 ---
 
