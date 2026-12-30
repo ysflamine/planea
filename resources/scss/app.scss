@@ -1,2 +1,17 @@
 @import "bootstrap/scss/bootstrap";
+
+// Iconos (npm i bootstrap-icons)
+$bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
+@import "bootstrap-icons/font/bootstrap-icons";
+
 @import "planea-bootstrap";
+
+// Kit Planea UI
+@import "planea/01-tokens";
+@import "planea/02-animaciones";
+@import "planea/03-fondos";
+@import "planea/04-botones-nav";
+@import "planea/05-planes";
+@import "planea/06-buscar-calendario-mapa";
+@import "planea/07-eco-formularios";
+@import "planea/08-usuario-admin-estados";

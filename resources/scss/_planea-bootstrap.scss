@@ -99,7 +99,7 @@ h1, h2, h3, h4, h5, h6,
 }
 h1, .h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
 h2, .h2 { font-size: clamp(1.625rem, 4vw, 1.875rem); }
-h3, .h3 { font-size: 1.375rem; color: var(--pl-suave); }
+h3, .h3 { font-size: 1.375rem; color: var(--pl-acento); }
 h4, .h4 { font-size: 1.125rem; }
 h5, .h5 { font-size: 1rem; }
 h6, .h6 { font-size: 0.875rem; }
@@ -132,13 +132,13 @@ a { text-underline-offset: 0.25em; }
   --bs-btn-hover-color: #ffffff;
   --bs-btn-hover-bg: #a47bff;
   --bs-btn-hover-border-color: #a47bff;
-  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-color: #c9b5ff;
   --bs-btn-active-bg: #34205e;
   --bs-btn-active-border-color: #8b5cf6;
   --bs-btn-active-shadow: none;
-  --bs-btn-disabled-color: #5c5770;
-  --bs-btn-disabled-bg: #292735;
-  --bs-btn-disabled-border-color: #292735;
+  --bs-btn-disabled-color: #b4aec8;
+  --bs-btn-disabled-bg: #5c5770;
+  --bs-btn-disabled-border-color: #5c5770;
 }
 .btn-outline-primary {
   --bs-btn-color: #f4f0ff;
