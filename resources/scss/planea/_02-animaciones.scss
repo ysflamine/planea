@@ -1,0 +1,128 @@
+/* ==========================================================================
+   PLANEA UI · 02 · ANIMACIONES
+   ========================================================================== */
+@keyframes pl-fade { from { opacity: 0; } }
+@keyframes pl-fade-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pl-fade-down { from { opacity: 0; transform: translateY(-24px); } }
+@keyframes pl-fade-left { from { opacity: 0; transform: translateX(32px); } }
+@keyframes pl-fade-right { from { opacity: 0; transform: translateX(-32px); } }
+@keyframes pl-zoom { from { opacity: 0; transform: scale(0.85); } }
+@keyframes pl-pop { 0% { opacity: 0; transform: scale(0.5); } 70% { transform: scale(1.08); } }
+@keyframes pl-blur { from { opacity: 0; filter: blur(14px); } }
+@keyframes pl-flip { from { opacity: 0; transform: perspective(700px) rotateX(-70deg); } }
+@keyframes pl-swing-in { from { opacity: 0; transform: rotate(-12deg) translateY(-20px); } }
+@keyframes pl-float { 50% { transform: translateY(-10px); } }
+@keyframes pl-pulse { 50% { transform: scale(1.06); } }
+@keyframes pl-breathe { 50% { opacity: 0.45; } }
+@keyframes pl-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes pl-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes pl-heartbeat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 28% { transform: scale(1.1); } }
+@keyframes pl-bounce { 0%, 100% { transform: translateY(0); animation-timing-function: ease-out; } 50% { transform: translateY(-14px); animation-timing-function: ease-in; } }
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+@keyframes pl-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes pl-glow { 50% { box-shadow: 0 0 0 1px rgba(164, 123, 255, 0.7), 0 0 36px 2px rgba(139, 92, 246, 0.65); } }
+@keyframes pl-grad-move { to { background-position: 200% center; } }
+@keyframes pl-needle { 0% { transform: rotate(0); } 18% { transform: rotate(150deg); } 34% { transform: rotate(96deg); } 52% { transform: rotate(262deg); } 70% { transform: rotate(214deg); } 100% { transform: rotate(360deg); } }
+@keyframes pl-marquee { to { transform: translateX(calc(-50% - var(--gap, 1.5rem) / 2)); } }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@keyframes pl-twinkle { 50% { opacity: 0.15; } }
+@keyframes pl-grow-x { from { transform: scaleX(0); } }
+@keyframes pl-grow-y { from { transform: scaleY(0); } }
+
+/* --- Entradas al cargar: class="pl-in-up" (retraso con style="--d:.2s") --- */
+[class*="pl-in-"] { animation: var(--n) var(--dur, 0.6s) var(--pl-ease) var(--d, 0s) backwards; }
+.pl-in-fade { --n: pl-fade; }
+.pl-in-up { --n: pl-fade-up; }
+.pl-in-down { --n: pl-fade-down; }
+.pl-in-left { --n: pl-fade-left; }
+.pl-in-right { --n: pl-fade-right; }
+.pl-in-zoom { --n: pl-zoom; }
+.pl-in-pop { --n: pl-pop; }
+.pl-in-blur { --n: pl-blur; }
+.pl-in-flip { --n: pl-flip; transform-origin: top; }
+.pl-in-swing { --n: pl-swing-in; }
+
+/* --- Bucles: class="pl-loop-float" --- */
+[class*="pl-loop-"] { animation: var(--n) var(--dur, 2.4s) ease-in-out var(--d, 0s) infinite; }
+.pl-loop-float { --n: pl-float; --dur: 4s; }
+.pl-loop-pulse { --n: pl-pulse; }
+.pl-loop-breathe { --n: pl-breathe; }
+.pl-loop-wiggle { --n: pl-wiggle; --dur: 1s; }
+.pl-loop-heart { --n: pl-heartbeat; --dur: 1.4s; }
+.pl-loop-bounce { --n: pl-bounce; --dur: 1.2s; }
+.pl-loop-glow { --n: pl-glow; }
+.pl-loop-spin { --n: pl-spin; --dur: 8s; animation-timing-function: linear; }
+.pl-shake { animation: pl-shake 0.45s ease; }
+
+/* --- Al hacer scroll: data-pl-reveal="up" (necesita planea-ui.js) ---
+   Sin JS el contenido se ve normal: solo se esconde con la clase .pl-js en <html> */
+.pl-js [data-pl-reveal] { opacity: 0; transition: opacity 0.7s var(--pl-ease) var(--d, 0s), transform 0.7s var(--pl-ease) var(--d, 0s), filter 0.7s var(--pl-ease) var(--d, 0s), clip-path 0.9s var(--pl-ease) var(--d, 0s); }
+.pl-js [data-pl-reveal="up"] { transform: translateY(36px); }
+.pl-js [data-pl-reveal="down"] { transform: translateY(-36px); }
+.pl-js [data-pl-reveal="left"] { transform: translateX(44px); }
+.pl-js [data-pl-reveal="right"] { transform: translateX(-44px); }
+.pl-js [data-pl-reveal="zoom"] { transform: scale(0.88); }
+.pl-js [data-pl-reveal="blur"] { filter: blur(14px); }
+.pl-js [data-pl-reveal="flip"] { transform: perspective(800px) rotateX(-35deg); transform-origin: bottom; }
+.pl-js [data-pl-reveal="curtain"] { clip-path: inset(0 100% 0 0); }
+.pl-js [data-pl-reveal].is-in { opacity: 1; transform: none; filter: none; }
+.pl-js [data-pl-reveal="curtain"].is-in { clip-path: inset(0); }
+
+/* --- Hover: se combinan con cualquier tarjeta, botón o imagen --- */
+.pl-hover-lift, .pl-hover-glow, .pl-hover-scale { transition: transform var(--pl-t-2) var(--pl-ease), box-shadow var(--pl-t-2), border-color var(--pl-t-2); }
+.pl-hover-lift:hover { transform: translateY(-6px); box-shadow: var(--pl-shadow-2); }
+.pl-hover-glow:hover { box-shadow: var(--pl-glow); border-color: transparent; }
+.pl-hover-scale:hover { transform: scale(1.03); }
+.pl-hover-zoom { overflow: hidden; }
+.pl-hover-zoom img, .pl-hover-zoom .pl-cover { transition: transform 0.7s var(--pl-ease); }
+.pl-hover-zoom:hover img, .pl-hover-zoom:hover .pl-cover { transform: scale(1.07); }
+.pl-hover-shine { position: relative; overflow: hidden; }
+.pl-hover-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
+.pl-hover-shine:hover::after { transform: translateX(100%); transition: transform 0.8s ease; }
+.pl-hover-gray img { filter: grayscale(1) brightness(0.8); transition: filter var(--pl-t-3); }
+.pl-hover-gray:hover img { filter: none; }
+.pl-link { color: var(--pl-suave); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size var(--pl-t-2) var(--pl-ease); }
+.pl-link:hover { background-size: 100% 1.5px; color: #fff; }
+.pl-link .bi { display: inline-block; transition: transform var(--pl-t-2) var(--pl-ease); }
+.pl-link:hover .bi { transform: translateX(4px); }
+[data-pl-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+
+/* --- Texto --- */
+.pl-text-grad { background: linear-gradient(100deg, #8b5cf6, #c9b5ff 45%, #a47bff 60%, #8b5cf6) 0 / 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-text-grad-anim { animation: pl-grad-move 6s linear infinite; }
+.pl-text-outline { color: transparent; -webkit-text-stroke: 1.5px var(--pl-suave); }
+.pl-text-glow { text-shadow: 0 0 28px rgba(139, 92, 246, 0.9); }
+.pl-mark { background: linear-gradient(100deg, transparent 1%, rgba(139, 92, 246, 0.55) 3%, rgba(139, 92, 246, 0.4) 97%, transparent 99%) 0 75% / 100% 45% no-repeat; padding-inline: 0.2em; }
+.pl-js .pl-mark[data-pl-reveal] { opacity: 1; background-size: 0 45%; transition: background-size 0.9s var(--pl-ease) var(--d, 0.2s); }
+.pl-js .pl-mark[data-pl-reveal].is-in { background-size: 100% 45%; }
+.pl-rotate { display: inline-grid; vertical-align: bottom; overflow: hidden; }
+.pl-rotate > * { grid-area: 1 / 1; opacity: 0; transform: translateY(70%); transition: opacity 0.45s, transform 0.55s var(--pl-ease); }
+.pl-rotate > .is-on { opacity: 1; transform: none; }
+.pl-rotate > .is-off { transform: translateY(-70%); }
+.pl-rotate:not(:has(.is-on)) > :first-child { opacity: 1; transform: none; }
+.pl-caret::after { content: ""; display: inline-block; width: 3px; height: 0.95em; margin-left: 0.12em; vertical-align: -0.1em; background: var(--pl-acento); animation: pl-breathe 0.9s steps(1) infinite; }
+.pl-letters > span { display: inline-block; white-space: pre; animation: pl-fade-up 0.6s var(--pl-ease) calc(var(--i) * 0.035s) backwards; }
+
+/* --- Cinta infinita --- */
+.pl-marquee { --gap: 1.5rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.pl-marquee-track { display: flex; align-items: center; gap: var(--gap); width: max-content; animation: pl-marquee var(--dur, 28s) linear infinite; }
+.pl-marquee-rev .pl-marquee-track { animation-direction: reverse; }
+.pl-marquee:hover .pl-marquee-track { animation-play-state: paused; }
+
+/* --- Onda al pulsar: data-pl-ripple --- */
+[data-pl-ripple] { position: relative; overflow: hidden; }
+.pl-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.4); transform: scale(0); animation: pl-ripple 0.6s ease-out forwards; pointer-events: none; }
+@keyframes pl-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* --- Confeti: data-pl-confetti --- */
+.pl-confetti { position: fixed; z-index: 2000; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+
+/* --- Barra de progreso de lectura --- */
+.pl-scrollbar { position: fixed; inset: 0 0 auto; height: 3px; z-index: 1090; transform: scaleX(var(--p, 0)); transform-origin: left; background: var(--pl-grad); }
+
+/* Quien pide menos movimiento en su sistema no ve nada de esto moverse */
+@media (prefers-reduced-motion: reduce) {
+  [class*="pl-in-"], [class*="pl-loop-"], .pl-marquee-track, .pl-text-grad-anim, .pl-letters > span { animation: none !important; }
+  .pl-js [data-pl-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+  [data-pl-tilt] { transform: none; }
+}
